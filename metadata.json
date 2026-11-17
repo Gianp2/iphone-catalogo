@@ -1,0 +1,8 @@
+{
+  "name": "Arista Mobile — Catálogo de iPhones",
+  "description": "Catálogo digital de iPhones nuevos y usados verificados con ficha técnica, filtros interactivos y consulta directa por WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
