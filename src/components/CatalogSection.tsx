@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Search, SlidersHorizontal, X, RotateCcw } from 'lucide-react';
-import { IPhoneProduct, CatalogFilterState } from '../types/iphone';
+import { IPhoneProduct, CatalogFilterState, AVAILABILITY_OPTIONS } from '../types/iphone';
 import { ProductCard } from './ProductCard';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { STORE_CONFIG } from '../config/storeConfig';
@@ -24,7 +24,7 @@ export function CatalogSection({products,isLoading,compareIds,onSelectProduct,on
  (filters.availability==='Todas'||p.availability===filters.availability)&&p.batteryHealth>=Number(filters.batteryMin)&&
  (filters.priceRange==='all'||(filters.priceRange==='under-650'&&p.priceUSD<650)||(filters.priceRange==='650-950'&&p.priceUSD>=650&&p.priceUSD<=950)||(filters.priceRange==='over-950'&&p.priceUSD>950)))
  .sort((a,b)=>filters.sortBy==='price-asc'?a.priceUSD-b.priceUSD:filters.sortBy==='price-desc'?b.priceUSD-a.priceUSD:
- ['Disponible','Reservado','Vendido'].indexOf(a.availability)-['Disponible','Reservado','Vendido'].indexOf(b.availability)||Number(b.featured)-Number(a.featured)||b.priceUSD-a.priceUSD),[products,filters]);
+ ['Disponible','Por pedido','Sin stock'].indexOf(a.availability)-['Disponible','Por pedido','Sin stock'].indexOf(b.availability)||Number(b.featured)-Number(a.featured)||b.priceUSD-a.priceUSD),[products,filters]);
  const active=(Object.keys(defaults) as (keyof CatalogFilterState)[]).filter(k=>k!=='sortBy'&&filters[k]!==defaults[k]);
  const select=(label:string,k:keyof CatalogFilterState,options:[string,string][])=> <label className="min-w-0 flex flex-col gap-1.5"><span className="text-xs font-medium text-zinc-600">{label}</span><select className="h-11 w-full rounded-xl border border-zinc-200 bg-white px-3 text-sm text-zinc-900" value={filters[k]} onChange={e=>set(k,e.target.value as never)}>{options.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>;
  const opts=(all:string,values:string[]):[string,string][]=>[[all,'Todos'],...values.map(v=>[v,v] as [string,string])];
@@ -34,7 +34,7 @@ export function CatalogSection({products,isLoading,compareIds,onSelectProduct,on
  {select('Color','color',opts('Todas',colors))}
  {select('Precio','priceRange',[['all','Cualquier precio'],['under-650','Menos de USD 650'],['650-950','USD 650 – 950'],['over-950','Más de USD 950']])}
  {select('Batería','batteryMin',[['0','Todas'],['85','85% o más'],['90','90% o más'],['95','95% o más'],['100','100%']])}
- {select('Disponibilidad','availability',opts('Todas',['Disponible','Reservado','Vendido']))}
+ {select('Disponibilidad','availability',opts('Todas',[...AVAILABILITY_OPTIONS]))}
  </>;
  return <section id="catalogo" className="scroll-mt-16 bg-[#f6f6f4] text-zinc-950 py-12 sm:py-20"><div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
  <header className="flex flex-wrap justify-between items-end gap-3"><div>{STORE_CONFIG.isDemoCatalog&&<p className="text-xs text-zinc-500 mb-2">Catálogo demostrativo · Precios de referencia</p>}<h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">Encontrá tu iPhone</h2></div><span aria-live="polite" className="text-sm text-zinc-500">{filtered.length} equipos</span></header>

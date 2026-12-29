@@ -1,6 +1,12 @@
 export type IPhoneCondition = 'Nuevo' | 'Usado';
 
-export type IPhoneAvailability = 'Disponible' | 'Reservado' | 'Vendido';
+export const AVAILABILITY_OPTIONS = ['Disponible', 'Sin stock', 'Por pedido'] as const;
+export type IPhoneAvailability = typeof AVAILABILITY_OPTIONS[number];
+
+// Existing stored records may still use the previous availability labels.
+export function normalizeAvailability(value: unknown): IPhoneAvailability {
+  return value === 'Disponible' || value === 'Por pedido' ? value : 'Sin stock';
+}
 
 export type IPhoneGeneration = string;
 

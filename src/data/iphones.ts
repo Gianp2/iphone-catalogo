@@ -172,7 +172,7 @@ export const DEMO_IPHONES: IPhoneProduct[] = [
     condition: 'Usado',
     batteryHealth: 91,
     priceUSD: 990,
-    availability: 'Reservado',
+    availability: 'Sin stock',
     featured: false,
     warrantyMonths: 6,
     summary: 'Máxima capacidad para creadores y video ProRes. Estado general 9.5/10 con vidrio templado colocado.',
@@ -182,7 +182,7 @@ export const DEMO_IPHONES: IPhoneProduct[] = [
       camera: 'Triple cámara Pro 48 MP · Teleobjetivo 5x',
       connectivity: 'USB-C 10 Gb/s · 5G · eSIM',
       boxContents: 'Equipo + cable USB-C original + funda protectora',
-      verificationNote: 'Actualmente reservado. Consultá por unidades similares en ingreso.',
+      verificationNote: 'Actualmente sin stock. Consultá por próximos ingresos.',
     },
     images: [
       {
@@ -320,7 +320,7 @@ export const DEMO_IPHONES: IPhoneProduct[] = [
     condition: 'Usado',
     batteryHealth: 88,
     priceUSD: 440,
-    availability: 'Disponible',
+    availability: 'Por pedido',
     featured: false,
     warrantyMonths: 6,
     summary: 'La puerta de entrada más confiable al ecosistema Apple. Rendimiento fluido con iOS actual y gran estabilidad.',

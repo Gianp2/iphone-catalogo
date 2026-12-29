@@ -3,6 +3,7 @@ import { ArrowUpRight, BatteryMedium, Check, MessageCircle, Scale, Smartphone } 
 import { buildWhatsAppProductUrl, formatPriceUSD } from '../config/storeConfig';
 import { IPhoneProduct } from '../types/iphone';
 import { OptimizedImage } from './OptimizedImage';
+import { AvailabilityBadge } from './AvailabilityBadge';
 
 interface Props {
   product: IPhoneProduct; index: number; isCompared: boolean; compareLimitReached: boolean;
@@ -20,9 +21,9 @@ export function ProductCard({product: p, index, isCompared, compareLimitReached,
             containerClassName="aspect-square sm:aspect-[4/3] w-full" className="h-full w-full object-contain"/>
           : <div className="aspect-square grid place-items-center"><Smartphone className="text-zinc-400"/></div>}
         </button>
-        <div className="absolute top-2 left-2 right-2 flex justify-between gap-1 pointer-events-none">
+        <div className="absolute top-2 left-2 right-2 flex flex-wrap items-start justify-between gap-1 pointer-events-none">
           <span className="rounded-full bg-white/90 backdrop-blur px-2 py-1 text-[10px] sm:text-xs font-semibold text-zinc-800">{p.condition==='Usado'?'Seminuevo':'Nuevo'}</span>
-          <span className={`rounded-full px-2 py-1 text-[10px] sm:text-xs font-medium ${p.availability==='Disponible'?'bg-emerald-50 text-emerald-800':p.availability==='Reservado'?'bg-amber-50 text-amber-800':'bg-zinc-100 text-zinc-600'}`}>{p.availability}</span>
+          <AvailabilityBadge value={p.availability}/>
         </div>
       </div>
       <div className="flex flex-1 flex-col p-3 sm:p-5">

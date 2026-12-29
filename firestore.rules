@@ -14,7 +14,7 @@ service cloud.firestore {
         && request.resource.data.model is string && request.resource.data.model.size() > 0
         && request.resource.data.priceUSD is number && request.resource.data.priceUSD > 0
         && request.resource.data.batteryHealth is number && request.resource.data.batteryHealth >= 0 && request.resource.data.batteryHealth <= 100
-        && request.resource.data.availability in ['Disponible', 'Reservado', 'Vendido']
+        && request.resource.data.availability in ['Disponible', 'Sin stock', 'Por pedido']
         && request.resource.data.images is list && request.resource.data.images.size() > 0 && request.resource.data.images.size() <= 20;
       allow delete: if admin();
     }

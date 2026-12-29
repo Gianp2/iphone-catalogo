@@ -4,6 +4,7 @@ import { ArrowRight, MoveHorizontal } from 'lucide-react';
 import { formatPriceUSD } from '../config/storeConfig';
 import { IPhoneProduct } from '../types/iphone';
 import { OptimizedImage } from './OptimizedImage';
+import { AvailabilityBadge } from './AvailabilityBadge';
 
 interface FeaturedCarouselProps {
   products: IPhoneProduct[];
@@ -145,19 +146,11 @@ export function FeaturedCarousel({
 
                 <div className="flex w-full min-w-0 flex-1 flex-col justify-between p-4 sm:p-6">
                   <div>
-                    <div className="flex items-center justify-between gap-2 text-xs text-zinc-400">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
                       <span>
                         {product.condition} · Batería {product.batteryHealth}%
                       </span>
-                      <span
-                        className={
-                          product.availability === 'Disponible'
-                            ? 'font-medium text-zinc-200'
-                            : 'font-medium text-amber-300'
-                        }
-                      >
-                        {product.availability}
-                      </span>
+                      <AvailabilityBadge value={product.availability} dark/>
                     </div>
 
                     <h3 className="mt-2.5 font-display text-xl font-semibold tracking-[-0.02em] text-white">

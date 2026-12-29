@@ -10,6 +10,7 @@ import {
 import { buildWhatsAppProductUrl, formatPriceUSD } from '../config/storeConfig';
 import { IPhoneProduct } from '../types/iphone';
 import { OptimizedImage } from './OptimizedImage';
+import { AvailabilityBadge } from './AvailabilityBadge';
 import { useScrollLock } from '../hooks/useScrollLock';
 
 interface ProductDetailModalProps {
@@ -146,15 +147,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                           ? 'Nuevo sellado de fábrica'
                           : 'Seminuevo certificado'}
                       </span>
-                      <span
-                        className={`font-semibold ${
-                          product.availability === 'Disponible'
-                            ? 'text-emerald-700'
-                            : 'text-amber-700'
-                        }`}
-                      >
-                        {product.availability}
-                      </span>
+                      <AvailabilityBadge value={product.availability}/>
                     </div>
 
                     <h2
