@@ -56,4 +56,3 @@
 .admin-field input:not([type=checkbox]),.admin-field select,.admin-field textarea {background:white; border:1px solid #dedee2; border-radius:.75rem; padding:.7rem .8rem; font-size:16px; color:#18181b; width:100%;}
 .admin-field input:focus,.admin-field select:focus,.admin-field textarea:focus {outline:2px solid #71717a;outline-offset:1px;}
 section[id],footer[id]{scroll-margin-top:4rem;}
-@media(max-width:767px){ .mobile-bottom-space{padding-bottom:calc(5rem + env(safe-area-inset-bottom));} }

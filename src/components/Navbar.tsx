@@ -7,7 +7,6 @@ import { useScrollLock } from '../hooks/useScrollLock';
 const NAV_LINKS = [
   { label: 'Catálogo', href: '#catalogo' },
   { label: 'Destacados', href: '#destacados' },
-  { label: 'Plan canje', href: '#canje' },
   { label: 'Garantía', href: '#garantia' },
   { label: 'Contacto', href: '#contacto' },
 ];
