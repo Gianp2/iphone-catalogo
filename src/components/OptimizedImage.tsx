@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Smartphone } from 'lucide-react';
 
 interface OptimizedImageProps {
@@ -20,6 +20,8 @@ export function OptimizedImage({
 }: OptimizedImageProps) {
   const [loaded, setLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
+
+  useEffect(()=>{setLoaded(false);setHasError(false);},[src]);
 
   if (hasError) {
     return (

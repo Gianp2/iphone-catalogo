@@ -1,10 +1,10 @@
 export type IPhoneCondition = 'Nuevo' | 'Usado';
 
-export type IPhoneAvailability = 'Disponible' | 'Reservado';
+export type IPhoneAvailability = 'Disponible' | 'Reservado' | 'Vendido';
 
-export type IPhoneGeneration = 'iPhone 16' | 'iPhone 15' | 'iPhone 14' | 'iPhone 13';
+export type IPhoneGeneration = string;
 
-export type IPhoneStorage = '128 GB' | '256 GB' | '512 GB';
+export type IPhoneStorage = string;
 
 export type SortOption = 'featured' | 'price-asc' | 'price-desc';
 
@@ -51,6 +51,8 @@ export interface CatalogFilterState {
   availability: IPhoneAvailability | 'Todas';
   priceRange: PriceRangeOption;
   sortBy: SortOption;
+  batteryMin: string;
+  color: string;
 }
 
 /**

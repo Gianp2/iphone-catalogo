@@ -25,12 +25,12 @@ export function CompareFloatingModal({
   onClearAll,
   onInspectProduct,
 }: CompareFloatingModalProps) {
-  const [isMinimized, setIsMinimized] = useState(false);
+  const [isMinimized, setIsMinimized] = useState(true);
 
   // Al alcanzar al menos 2 equipos por primera vez, se despliega automáticamente
   useEffect(() => {
-    if (products.length >= 2) {
-      setIsMinimized(false);
+    if (products.length < 2) {
+      setIsMinimized(true);
     }
   }, [products.length]);
 
@@ -48,7 +48,7 @@ export function CompareFloatingModal({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.98 }}
           transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed right-3 bottom-3 left-3 z-40 mx-auto flex max-h-[78dvh] max-w-4xl flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow-[0_28px_70px_-16px_rgba(0,0,0,0.35)] sm:right-6 sm:bottom-6 sm:left-6"
+          className="fixed right-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-3 z-40 mx-auto flex max-h-[78dvh] max-w-4xl flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white text-zinc-950 shadow-[0_28px_70px_-16px_rgba(0,0,0,0.35)] sm:right-6 md:bottom-6 sm:left-6"
         >
           {/* Floating Modal Header */}
           <div className="flex items-center justify-between gap-4 border-b border-zinc-200 bg-zinc-50/90 px-4 py-3.5 sm:px-6">
@@ -233,7 +233,7 @@ export function CompareFloatingModal({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed right-3 bottom-3 left-3 z-40 mx-auto flex max-w-lg items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#121215]/95 px-4 py-3 text-white shadow-2xl backdrop-blur-md sm:right-6 sm:bottom-6 sm:left-auto"
+          className="fixed right-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-3 z-40 mx-auto flex max-w-lg items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#121215]/95 px-4 py-3 text-white shadow-2xl backdrop-blur-md sm:right-6 md:bottom-6 sm:left-auto"
         >
           <div className="flex min-w-0 items-center gap-2.5">
             <Scale className="h-4 w-4 shrink-0 text-zinc-300" aria-hidden="true" />

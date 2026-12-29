@@ -10,6 +10,7 @@ import {
 import { buildWhatsAppProductUrl, formatPriceUSD } from '../config/storeConfig';
 import { IPhoneProduct } from '../types/iphone';
 import { OptimizedImage } from './OptimizedImage';
+import { useScrollLock } from '../hooks/useScrollLock';
 
 interface ProductDetailModalProps {
   product: IPhoneProduct | null;
@@ -23,16 +24,12 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
     setActiveImageIndex(0);
   }, [product?.id]);
 
+  useScrollLock(Boolean(product));
+
   // Cuando el modal está visible, cambia overflow del body a hidden para evitar scroll del fondo
   // y lo revierte limpiamente al cerrar o desmontar.
   useEffect(() => {
     if (!product) return;
-
-    const previousBodyOverflow = document.body.style.overflow;
-    const previousHtmlOverflow = document.documentElement.style.overflow;
-
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -42,8 +39,6 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.body.style.overflow = previousBodyOverflow;
-      document.documentElement.style.overflow = previousHtmlOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [product, onClose]);
@@ -154,7 +149,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                       <span
                         className={`font-semibold ${
                           product.availability === 'Disponible'
-                            ? 'text-zinc-950'
+                            ? 'text-emerald-700'
                             : 'text-amber-700'
                         }`}
                       >

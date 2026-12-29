@@ -81,6 +81,7 @@ export function Footer({ hasCompareBar = false }: FooterProps) {
           <p className="text-xs text-zinc-400">
             © {new Date().getFullYear()} {STORE_CONFIG.brandFullName}. Todos los derechos reservados.
           </p>
+          <a href="#admin" className="inline-block mt-3 text-xs text-zinc-500 hover:text-white">Administración</a>
         </div>
       </div>
     </footer>

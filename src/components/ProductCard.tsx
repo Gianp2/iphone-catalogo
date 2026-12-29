@@ -1,172 +1,43 @@
 import { motion } from 'motion/react';
-import { ArrowUpRight, Check, Eye, Scale } from 'lucide-react';
+import { ArrowUpRight, BatteryMedium, Check, MessageCircle, Scale, Smartphone } from 'lucide-react';
 import { buildWhatsAppProductUrl, formatPriceUSD } from '../config/storeConfig';
 import { IPhoneProduct } from '../types/iphone';
 import { OptimizedImage } from './OptimizedImage';
 
-interface ProductCardProps {
-  product: IPhoneProduct;
-  index: number;
-  isCompared: boolean;
-  compareLimitReached: boolean;
-  onSelect: (product: IPhoneProduct) => void;
-  onToggleCompare: (product: IPhoneProduct) => void;
+interface Props {
+  product: IPhoneProduct; index: number; isCompared: boolean; compareLimitReached: boolean;
+  onSelect: (product: IPhoneProduct) => void; onToggleCompare: (product: IPhoneProduct) => void;
 }
 
-export function ProductCard({
-  product,
-  index,
-  isCompared,
-  compareLimitReached,
-  onSelect,
-  onToggleCompare,
-}: ProductCardProps) {
-  const isReserved = product.availability === 'Reservado';
-  const disableCompareAdd = !isCompared && compareLimitReached;
-
+export function ProductCard({product: p, index, isCompared, compareLimitReached, onSelect, onToggleCompare}: Props) {
   return (
-    <motion.article
-      layout="position"
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{
-        duration: 0.42,
-        delay: Math.min((index % 3) * 0.05, 0.15),
-        ease: [0.16, 1, 0.3, 1],
-      }}
-      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-300 ease-out hover:-translate-y-1 ${
-        isCompared
-          ? 'border-zinc-950 shadow-[0_16px_38px_-16px_rgba(10,10,14,0.22)] ring-1 ring-zinc-950'
-          : 'border-zinc-200/85 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.05)] hover:border-zinc-300 hover:shadow-[0_24px_48px_-22px_rgba(10,10,14,0.16)]'
-      }`}
-    >
-      {/* Studio Image Framing */}
-      <div className="relative overflow-hidden bg-[#EFEFED]">
-        <button
-          type="button"
-          onClick={() => onSelect(product)}
-          aria-label={`Ver detalles de ${product.model} ${product.storage} ${product.color}`}
-          className="block w-full text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-zinc-950"
-        >
-          <OptimizedImage
-            src={product.images[0].url}
-            alt={product.images[0].alt}
-            containerClassName="aspect-[4/3] w-full"
-            className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
-          />
+    <motion.article initial={{opacity:0,y:12}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.1}}
+      transition={{duration:.35,delay:Math.min(index%4*.04,.12)}}
+      className={`group min-w-0 flex flex-col overflow-hidden rounded-2xl border bg-white hover:shadow-xl hover:shadow-black/5 transition-shadow ${isCompared?'border-zinc-900 ring-1 ring-zinc-900':'border-zinc-200'}`}>
+      <div className="relative bg-[#efefed]">
+        <button type="button" onClick={()=>onSelect(p)} aria-label={`Ver ${p.model} ${p.storage}`} className="block w-full">
+          {p.images[0] ? <OptimizedImage key={p.images[0].url} src={p.images[0].url} alt={p.images[0].alt} priority={index<2}
+            containerClassName="aspect-square sm:aspect-[4/3] w-full" className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.035]"/>
+          : <div className="aspect-square grid place-items-center"><Smartphone className="text-zinc-400"/></div>}
         </button>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/[0.05] to-transparent"
-        />
-      </div>
-
-      {/* Editorial Card Body */}
-      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-        <div>
-          {/* Unboxed Metadata Row */}
-          <div className="flex items-center justify-between gap-2 text-xs text-zinc-500">
-            <span className="font-medium">
-              {product.condition} · Batería {product.batteryHealth}%
-            </span>
-            <span
-              className={`font-semibold ${
-                isReserved ? 'text-amber-700' : 'text-zinc-900'
-              }`}
-            >
-              {product.availability}
-            </span>
-          </div>
-
-          <h3 className="mt-2.5 font-display text-[1.22rem] font-semibold leading-snug tracking-[-0.02em] text-zinc-950">
-            <button
-              type="button"
-              onClick={() => onSelect(product)}
-              className="text-left transition-colors hover:text-zinc-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
-            >
-              {product.model}
-            </button>
-          </h3>
-
-          <div className="mt-2 flex items-center gap-2 text-sm text-zinc-600">
-            <span
-              aria-hidden="true"
-              className="inline-block h-3 w-3 shrink-0 rounded-full border border-black/15 ring-1 ring-black/5"
-              style={{ backgroundColor: product.colorHex }}
-            />
-            <span className="truncate">
-              {product.storage} · {product.color}
-            </span>
-          </div>
+        <div className="absolute top-2 left-2 right-2 flex justify-between gap-1 pointer-events-none">
+          <span className="rounded-full bg-white/90 backdrop-blur px-2 py-1 text-[10px] sm:text-xs font-semibold text-zinc-800">{p.condition==='Usado'?'Seminuevo':'Nuevo'}</span>
+          <span className={`rounded-full px-2 py-1 text-[10px] sm:text-xs font-medium ${p.availability==='Disponible'?'bg-emerald-50 text-emerald-800':p.availability==='Reservado'?'bg-amber-50 text-amber-800':'bg-zinc-100 text-zinc-600'}`}>{p.availability}</span>
         </div>
-
-        {/* Pricing & Compact Proportional Actions */}
-        <div className="mt-5 border-t border-zinc-100 pt-4">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <span className="font-display text-[1.32rem] font-semibold tracking-[-0.02em] text-zinc-950 tabular-nums">
-                {formatPriceUSD(product.priceUSD)}
-              </span>
-              <span className="ml-2 text-[11px] text-zinc-500">
-                · {product.warrantyMonths}m gar.
-              </span>
-            </div>
-
-            <button
-              type="button"
-              disabled={disableCompareAdd}
-              aria-pressed={isCompared}
-              onClick={() => onToggleCompare(product)}
-              title={
-                disableCompareAdd
-                  ? 'Máximo 3 equipos en comparativa'
-                  : 'Seleccionar para comparar'
-              }
-              className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium whitespace-nowrap transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 ${
-                isCompared
-                  ? 'border-zinc-950 bg-zinc-950 text-white'
-                  : disableCompareAdd
-                  ? 'cursor-not-allowed border-zinc-200 bg-zinc-50 text-zinc-400'
-                  : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400 hover:text-zinc-950'
-              }`}
-            >
-              {isCompared ? (
-                <>
-                  <Check className="h-3 w-3" aria-hidden="true" />
-                  <span>Comparando</span>
-                </>
-              ) : (
-                <>
-                  <Scale className="h-3 w-3" aria-hidden="true" />
-                  <span>Comparar</span>
-                </>
-              )}
-            </button>
+      </div>
+      <div className="flex flex-1 flex-col p-3 sm:p-5">
+        <button onClick={()=>onSelect(p)} className="text-left text-[15px] sm:text-xl leading-tight tracking-tight font-semibold min-h-[2.5em] sm:min-h-0">{p.model}</button>
+        <div className="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-zinc-600"><span className="w-3 h-3 shrink-0 rounded-full border border-black/15" style={{backgroundColor:p.colorHex}}/><span className="truncate">{p.color}</span></div>
+        <div className="mt-2 flex items-center flex-wrap gap-x-2 gap-y-1 text-[11px] sm:text-xs text-zinc-600">
+          <span className="font-medium">{p.storage}</span><span className="flex items-center gap-1"><BatteryMedium size={15} className={p.batteryHealth>=85?'text-emerald-700':'text-amber-700'}/>{p.batteryHealth}%</span>
+        </div>
+        <div className="mt-auto pt-4">
+          <div className="border-t border-zinc-100 pt-3"><p className="font-semibold text-lg sm:text-2xl tracking-tight tabular-nums">{formatPriceUSD(p.priceUSD)}</p><p className="text-[10px] sm:text-xs text-zinc-500 mt-1">{p.warrantyMonths ? `${p.warrantyMonths} meses de garantía`:'Consultar garantía'}</p></div>
+          <div className="mt-3 flex gap-1.5">
+            <button onClick={()=>onSelect(p)} className="min-h-11 flex-1 rounded-xl bg-zinc-950 px-1.5 text-xs font-semibold text-white hover:bg-zinc-800 flex items-center justify-center gap-1">Ver equipo <ArrowUpRight size={13} className="hidden sm:block"/></button>
+            <a href={buildWhatsAppProductUrl(p)} target="_blank" rel="noopener noreferrer" className="min-h-11 w-10 sm:w-11 rounded-xl border border-zinc-200 grid place-items-center text-emerald-700 hover:bg-emerald-50" aria-label={`Consultar ${p.model} por WhatsApp`}><MessageCircle size={19}/></a>
           </div>
-
-          <div className="mt-3.5 flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onSelect(product)}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-zinc-950 px-4 text-xs font-semibold text-white whitespace-nowrap transition-all duration-150 hover:bg-zinc-800 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
-            >
-              <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Ver detalles</span>
-            </button>
-
-            <a
-              href={buildWhatsAppProductUrl(product)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Consultar por WhatsApp sobre ${product.model} ${product.storage}`}
-              className="inline-flex h-9 items-center justify-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 px-3.5 text-xs font-semibold text-zinc-800 whitespace-nowrap transition-all duration-150 hover:border-zinc-400 hover:bg-white hover:text-zinc-950 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950"
-            >
-              <span>WhatsApp</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </div>
+          <button disabled={!isCompared&&compareLimitReached} aria-pressed={isCompared} onClick={()=>onToggleCompare(p)} className={`mt-1 min-h-10 w-full flex items-center justify-center gap-1.5 text-xs font-medium rounded-lg disabled:opacity-35 ${isCompared?'text-zinc-900 bg-zinc-100':'text-zinc-500 hover:bg-zinc-50'}`}>{isCompared?<Check size={14}/>:<Scale size={14}/>} {isCompared?'Seleccionado':'Comparar'}</button>
         </div>
       </div>
     </motion.article>

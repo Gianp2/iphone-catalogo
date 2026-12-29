@@ -7,6 +7,7 @@ import { useScrollLock } from '../hooks/useScrollLock';
 const NAV_LINKS = [
   { label: 'Catálogo', href: '#catalogo' },
   { label: 'Destacados', href: '#destacados' },
+  { label: 'Plan canje', href: '#canje' },
   { label: 'Garantía', href: '#garantia' },
   { label: 'Contacto', href: '#contacto' },
 ];
@@ -32,6 +33,7 @@ export function Navbar() {
 
   const handleNavClick = (href: string) => {
     setMenuOpen(false);
+    window.location.hash = href;
     requestAnimationFrame(() => {
       const target = document.querySelector(href);
       if (target) {
@@ -55,7 +57,7 @@ export function Navbar() {
           {/* Zone 2: Single-line navigation links */}
           <nav
             aria-label="Navegación principal"
-            className="hidden md:flex items-center gap-7 text-[13px] font-medium text-zinc-400"
+            className="hidden lg:flex items-center gap-4 lg:gap-7 text-[13px] font-medium text-zinc-400"
           >
             {NAV_LINKS.map((link) => (
               <a
@@ -74,7 +76,7 @@ export function Navbar() {
               href={buildWhatsAppGeneralUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.06] px-3.5 text-xs font-medium text-white whitespace-nowrap shrink-0 transition-all duration-150 hover:border-white/30 hover:bg-white/[0.12] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="hidden lg:inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.06] px-3.5 text-xs font-medium text-white whitespace-nowrap shrink-0 transition-all duration-150 hover:border-white/30 hover:bg-white/[0.12] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <span>Consultar</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-zinc-300" aria-hidden="true" />
@@ -86,7 +88,7 @@ export function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-zinc-200 transition-colors hover:bg-white/10 hover:text-white md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-zinc-200 transition-colors hover:bg-white/10 hover:text-white lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {menuOpen ? (
                 <X className="h-4.5 w-4.5" aria-hidden="true" />
@@ -106,7 +108,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 md:hidden"
+            className="fixed inset-0 z-40 lg:hidden"
           >
             <div
               onClick={() => setMenuOpen(false)}
@@ -123,7 +125,7 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-y-0 right-0 z-50 flex w-[min(84vw,20.5rem)] flex-col justify-between overscroll-contain overflow-y-auto border-l border-white/10 bg-[#08080A] p-5"
+              className="fixed inset-y-0 right-0 z-50 flex w-[min(84vw,20.5rem)] flex-col justify-between overscroll-contain overflow-y-auto border-l border-white/10 bg-[#08080A]/95 backdrop-blur-2xl p-5"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
