@@ -13,11 +13,11 @@ export function ProductCard({product: p, index, isCompared, compareLimitReached,
   return (
     <motion.article initial={{opacity:0,y:12}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.1}}
       transition={{duration:.35,delay:Math.min(index%4*.04,.12)}}
-      className={`group min-w-0 flex flex-col overflow-hidden rounded-2xl border bg-white hover:shadow-xl hover:shadow-black/5 transition-shadow ${isCompared?'border-zinc-900 ring-1 ring-zinc-900':'border-zinc-200'}`}>
-      <div className="relative bg-[#efefed]">
-        <button type="button" onClick={()=>onSelect(p)} aria-label={`Ver ${p.model} ${p.storage}`} className="block w-full">
+      className={`group min-w-0 flex flex-col overflow-clip rounded-2xl border bg-white hover:shadow-xl hover:shadow-black/5 transition-shadow ${isCompared?'border-zinc-900 ring-1 ring-zinc-900':'border-zinc-200'}`}>
+      <div className="relative w-full overflow-clip bg-[#efefed]">
+        <button type="button" onClick={()=>onSelect(p)} aria-label={`Ver ${p.model} ${p.storage}`} className="block w-full min-w-0 overflow-clip">
           {p.images[0] ? <OptimizedImage key={p.images[0].url} src={p.images[0].url} alt={p.images[0].alt} priority={index<2}
-            containerClassName="aspect-square sm:aspect-[4/3] w-full" className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.035]"/>
+            containerClassName="aspect-square sm:aspect-[4/3] w-full" className="h-full w-full object-contain"/>
           : <div className="aspect-square grid place-items-center"><Smartphone className="text-zinc-400"/></div>}
         </button>
         <div className="absolute top-2 left-2 right-2 flex justify-between gap-1 pointer-events-none">
