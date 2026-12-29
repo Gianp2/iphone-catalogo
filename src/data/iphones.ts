@@ -1,11 +1,11 @@
 import { IPhoneCatalogRepository, IPhoneProduct } from '../types/iphone';
 
-const IMG_HERO_TITANIUM = '/src/assets/images/hero_iphone_titanium_1794921968640.jpg';
-const IMG_16_PRO_DESERT = '/src/assets/images/iphone_16_pro_desert_1794921968291.jpg';
-const IMG_15_PRO_TITANIUM = '/src/assets/images/iphone_15_pro_titanium_1794921969490.jpg';
-const IMG_15_ICE_BLUE = '/src/assets/images/iphone_15_standard_blue_1794921970147.jpg';
-const IMG_14_PRO_SPACEBLACK = '/src/assets/images/iphone_14_pro_spaceblack_1794921969902.jpg';
-const IMG_16_ULTRAMARINE = '/src/assets/images/iphone_16_ultramarine_1794921970994.jpg';
+const IMG_HERO_TITANIUM = 'https://res.cloudinary.com/dam2bx2ab/image/upload/f_auto,q_auto,w_1600/v1798534483/arista-mobile/hero-iphone-titanium.jpg';
+const IMG_16_PRO_DESERT = 'https://res.cloudinary.com/dam2bx2ab/image/upload/f_auto,q_auto,w_1000/v1798534456/arista-mobile/iphone-16-pro-desert.jpg';
+const IMG_15_PRO_TITANIUM = 'https://res.cloudinary.com/dam2bx2ab/image/upload/f_auto,q_auto,w_1000/v1798534480/arista-mobile/iphone-15-pro-titanium.jpg';
+const IMG_15_ICE_BLUE = 'https://res.cloudinary.com/dam2bx2ab/image/upload/f_auto,q_auto,w_1000/v1798534490/arista-mobile/iphone-15-standard-blue.jpg';
+const IMG_14_PRO_SPACEBLACK = 'https://res.cloudinary.com/dam2bx2ab/image/upload/f_auto,q_auto,w_1000/v1798534476/arista-mobile/iphone-14-pro-spaceblack.jpg';
+const IMG_16_ULTRAMARINE = 'https://res.cloudinary.com/dam2bx2ab/image/upload/f_auto,q_auto,w_1000/v1798534486/arista-mobile/iphone-16-ultramarine.jpg';
 
 export const HERO_MEDIA = {
   image: IMG_HERO_TITANIUM,
